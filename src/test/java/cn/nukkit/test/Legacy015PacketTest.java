@@ -144,6 +144,27 @@ class Legacy015PacketTest {
     }
 
     @Test
+    @DisplayName("RemoveBlock should decode 0.15.x coordinates with entity id")
+    void removeBlockShouldDecode015WithEntityId() {
+        BinaryStream input = new BinaryStream();
+        input.putLong(0L);
+        input.putInt(12);
+        input.putInt(-3);
+        input.putByte((byte) 65);
+
+        RemoveBlockPacket packet = new RemoveBlockPacket();
+        packet.protocol = ProtocolInfo.v0_15_10;
+        packet.setBuffer(input.getBuffer(), 0);
+        packet.decode();
+
+        assertAll(
+                () -> assertEquals(12, packet.x),
+                () -> assertEquals(65, packet.y),
+                () -> assertEquals(-3, packet.z)
+        );
+    }
+
+    @Test
     @DisplayName("RemoveBlock should decode 0.15.x compact coordinates")
     void removeBlockShouldDecode015CompactCoordinates() {
         BinaryStream input = new BinaryStream();

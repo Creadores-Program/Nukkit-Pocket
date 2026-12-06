@@ -15,9 +15,13 @@ public class RemoveBlockPacket extends DataPacket {
 
     @Override
     public void decode() {
+        int remaining = this.getBuffer().length - this.getOffset();
         if (!ProtocolInfo.isBefore0150(this.protocol) && ProtocolInfo.isBefore0160(this.protocol)
-                && this.getBuffer().length - this.getOffset() == 9) {
-            // 0.15.x: x int, z int, y byte
+                && (remaining == 17 || remaining == 9)) {
+            // 0.15.x: [entity id long], x int, z int, y byte
+            if (remaining == 17) {
+                this.getLong();
+            }
             this.x = this.getInt();
             this.z = this.getInt();
             this.y = this.getByte();
