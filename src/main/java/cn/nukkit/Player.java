@@ -5193,7 +5193,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
                 Server.broadcastPacket(entity.getViewers().values(), pk);
 
                 pk = new TakeItemEntityPacket();
-                pk.entityId = this.id;
+                pk.entityId = ProtocolInfo.isBefore0160(this.protocol) ? 0 : this.id;
                 pk.target = entity.getId();
                 this.dataPacket(pk);
 
@@ -5239,7 +5239,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
                         Server.broadcastPacket(entity.getViewers().values(), pk);
 
                         pk = new TakeItemEntityPacket();
-                        pk.entityId = this.id;
+                        pk.entityId = ProtocolInfo.isBefore0160(this.protocol) ? 0 : this.id;
                         pk.target = entity.getId();
                         this.dataPacket(pk);
 

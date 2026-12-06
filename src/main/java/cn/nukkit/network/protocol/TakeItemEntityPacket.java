@@ -17,8 +17,13 @@ public class TakeItemEntityPacket extends DataPacket {
     @Override
     public void encode() {
         this.reset();
-        this.putVarLong(this.target);
-        this.putVarLong(this.entityId);
+        if (ProtocolInfo.isBefore0160(this.protocol)) {
+            this.putLong(this.target);
+            this.putLong(this.entityId);
+        } else {
+            this.putVarLong(this.target);
+            this.putVarLong(this.entityId);
+        }
     }
 
     @Override
